@@ -4,9 +4,9 @@ SAI_LIB := /usr/lib
 
 PYTHON_CFLAGS := $(shell python3-config --includes)
 CC      := gcc
-CFLAGS  := -fPIC $(PYTHON_CFLAGS) -I$(SAI_INC) -I$(SAI_INC)/experimental
+CFLAGS  += -fPIC $(PYTHON_CFLAGS) -I$(SAI_INC) -I$(SAI_INC)/experimental
 
-LDFLAGS := -L$(SAI_LIB) -lsai
+LDFLAGS += -L$(SAI_LIB) -lsai
 
 all: _saiut.so
 
@@ -21,10 +21,10 @@ saiut_wrap.c: setup saiut.i
 	swig -python saiut.i
 
 saiut_wrap.o: saiut_wrap.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 saiut.o: saiut.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 _saiut.so: saiut.o saiut_wrap.o
 	$(CC) -shared $^ $(LDFLAGS) -o $@
