@@ -21,10 +21,10 @@ saiut_wrap.c: setup saiut.i
 	swig -python saiut.i
 
 saiut_wrap.o: saiut_wrap.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 saiut.o: saiut.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 _saiut.so: saiut.o saiut_wrap.o
 	$(CC) -shared $^ $(LDFLAGS) -o $@
